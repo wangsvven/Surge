@@ -7,7 +7,13 @@ import os, sys, urllib.request
 PR = "https://raw.githubusercontent.com/n0de-sudo/Perfect-Rules/main/Shadowrocket/rules/"
 SKK = "https://ruleset.skk.moe/List/"
 SOURCES = {
-    "AI": [PR + "ai.list"],
+    # AI：多个活跃上游合并去重
+    "AI": [PR + "ai.list", SKK + "non_ip/ai.conf",
+           "https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/AI.list",
+           "https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/AI.list"],
+    # Emby：公益服 / 常见服务器域名 + 通用 Emby
+    "Emby": ["https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/Emby.list",
+             "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Emby/Emby.list"],
     "YouTube": [PR + "youtube.list"],
     "Netflix": [PR + "Netflix.list"],
     "Disney": [PR + "Disney.list"],
@@ -31,6 +37,10 @@ RENAME = {"HOST": "DOMAIN", "HOST-SUFFIX": "DOMAIN-SUFFIX", "HOST-KEYWORD": "DOM
 OK = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "IP-CIDR", "IP-CIDR6",
       "IP-ASN", "USER-AGENT", "URL-REGEX"}
 IP = {"IP-CIDR", "IP-CIDR6", "IP-ASN"}
+# 上游里过宽、会把非 AI 流量拖进 AI 组的条目
+EXCLUDE = {"AI": {"DOMAIN-SUFFIX,gateway.icloud.com", "DOMAIN-SUFFIX,apps.mzstatic.com",
+                  "DOMAIN,graph.facebook.com", "DOMAIN-WILDCARD,scontent-*.xx.fbcdn.net",
+                  "DOMAIN,api.github.com", "DOMAIN,cp4.cloudflare.com", "DOMAIN-SUFFIX,muse.ai"}}
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Surge-rule-sync"})
@@ -64,7 +74,7 @@ def main():
         try:
             for u in urls:
                 for r in convert(fetch(u)):
-                    if r not in seen:
+                    if r not in seen and r not in EXCLUDE.get(name, ()):
                         seen.add(r); rules.append(r)
         except Exception as e:
             print(f"! {name}: {e}", file=sys.stderr); failed.append(name); continue

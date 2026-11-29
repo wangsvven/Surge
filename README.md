@@ -38,6 +38,7 @@ https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Surge.conf
 | 香港 / 台湾 / 日本 / 新加坡 / 韩国 / 美国节点 | Smart | 按节点名筛选地区，自动挑最快 |
 | 节点选择 | 自动选择 | 总开关，下面多数服务组默认跟随它 |
 | AI | 美国节点 | ChatGPT、Claude、Gemini 等；不含香港 |
+| Emby | 节点选择 | 公益服与常见 Emby 服务器，可切 DIRECT |
 | YouTube、Netflix、Disney+、TikTok、Spotify、Telegram、X、Facebook、PayPal、Amazon、GitHub、谷歌服务、微软服务、游戏平台 | 节点选择 | 每组都可单独切地区 |
 | 苹果服务、哔哩哔哩、国内网站 | DIRECT | |
 | 广告拦截 | REJECT | 偶尔误杀时可临时切 DIRECT |
@@ -48,7 +49,7 @@ https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Surge.conf
 1. YouTube QUIC 回落 TCP
 2. 🚫 广告 / 隐私拦截（[SukkaW](https://ruleset.skk.moe) + 自定义）
 3. ✍️ 自定义规则 `Rules/Custom/`
-4. 🤖 AI → ▶️ YouTube → 🎬 流媒体 → 💬 社交 → 💳 支付购物 → 🛠 GitHub / 微软 / 谷歌 / 苹果 → 📺 哔哩哔哩 → 🎮 游戏
+4. 🤖 AI → 📀 Emby → ▶️ YouTube → 🎬 流媒体 → 💬 社交 → 💳 支付购物 → 🛠 GitHub / 微软 / 谷歌 / 苹果 → 📺 哔哩哔哩 → 🎮 游戏
 5. 🇨🇳 国内网站、🏠 局域网、GEOIP CN → DIRECT
 6. 🐟 漏网之鱼
 
@@ -60,7 +61,7 @@ https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Surge.conf
 | `Surge/Rules/Custom/*.list` | 自己维护的规则（Direct、Reject、AI、US、Proxy），优先级高于服务规则 |
 | `scripts/sync_rules.py` | 同步脚本，上游与对应关系写在文件开头 |
 
-上游：服务规则来自 [n0de-sudo/Perfect-Rules](https://github.com/n0de-sudo/Perfect-Rules)，国内规则来自 [SukkaW](https://ruleset.skk.moe)。同步时 IP 规则统一加 `no-resolve`，避免提前触发 DNS 解析。
+上游：服务规则来自 [n0de-sudo/Perfect-Rules](https://github.com/n0de-sudo/Perfect-Rules)，国内规则来自 [SukkaW](https://ruleset.skk.moe)。AI 合并了 Perfect-Rules、SukkaW、[Repcz/Tool](https://github.com/Repcz/Tool)、[ConnersHua/RuleGo](https://github.com/ConnersHua/RuleGo) 四个上游并去重；Emby 来自 Repcz/Tool 与 [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script)。同步时 IP 规则统一加 `no-resolve`，避免提前触发 DNS 解析。
 
 ## 🧱 模块
 
