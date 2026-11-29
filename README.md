@@ -15,14 +15,20 @@ Surge iOS 自用配置、分流规则与模块。参考 [Rabbit-Spec/Surge](http
 
 ## 安装
 
+### 方式一：Surge iOS 6.2.0 及以上（推荐）
+
 1. Surge → 配置 → 从 URL 下载配置，填入：
    `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Surge.conf`
-   保存后文件名保持为 **Surge.conf**（Local.conf 靠这个名字引用）。
-2. 新建一个配置 **Local.conf**，把 `Local.example.conf` 的内容粘贴进去：
-   - 把 `policy-path=请替换为你自己的订阅地址` 换成机场订阅；
-   - 改好 `external-controller-access`、`http-api` 的密码；
-   - 在 MITM 页生成并信任证书。
-3. 启用 **Local.conf**。以后规则、Host、重写跟随仓库更新；策略组和 [General] 在本地改。
+2. Surge 会询问哪些段落保持与仓库同步：勾选 **[Rule]、[Host]、[URL Rewrite]**，**不要勾 [Proxy Group]**（订阅地址要在本地填），也不要选「完全托管」。
+3. 其余段落会复制成本地可编辑的部分：在 [Proxy Group] 里把 `policy-path=请替换为你自己的订阅地址` 换成订阅，在 [General] 填 `external-controller-access`、`http-api` 密码，在 MITM 页生成并信任证书。
+
+### 方式二：旧版本，用 #!include
+
+1. 同上，从 URL 安装 Surge.conf，文件名保持 **Surge.conf**。
+2. 新建配置 **Local.conf**，粘贴 `Local.example.conf`，按注释填写订阅、密码和证书。
+3. 启用 Local.conf。它的 [Rule]、[Host]、[URL Rewrite] 用 `#!include Surge.conf` 引用托管配置，跟随仓库更新，这几段在 App 里只读；策略组和 [General] 在本地改。
+
+> 托管配置只在 Surge 主程序运行时更新，默认每 86400 秒检查一次。
 
 ## 模块
 
