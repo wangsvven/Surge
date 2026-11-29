@@ -1,0 +1,9 @@
+#!name=WeTalk 签到
+#!desc=每 3 小时自动签到。首次使用需开启 MITM 并在 WeTalk App 内抓取一次请求。
+#!category=wangsvven
+
+[Script]
+Wetalk签到 = type=cron,cronexp=0 */3 * * *,script-path=https://raw.githubusercontent.com/Nixi-N/Tool/main/JS/Wetalk.js,timeout=300,script-update-interval=0
+
+[MITM]
+hostname = %APPEND% api.wetalkapp.com

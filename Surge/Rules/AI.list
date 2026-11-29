@@ -1,0 +1,6 @@
+# AI 自定义规则 / wangsvven
+DOMAIN-KEYWORD,diabrowser.engineering
+DOMAIN-SUFFIX,apple-relay.apple.com
+DOMAIN-SUFFIX,apple-relay.cloudflare.com
+DOMAIN-KEYWORD,apple-relay
+DOMAIN-SUFFIX,googleapis.com

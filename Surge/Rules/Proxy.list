@@ -1,0 +1,10 @@
+# Proxy 自定义规则 / wangsvven
+DOMAIN-SUFFIX,vercel.app
+DOMAIN-SUFFIX,nssurge.com
+DOMAIN-SUFFIX,surgee.me
+DOMAIN-SUFFIX,www.torrentmac.net
+DOMAIN-SUFFIX,cloudflare.com
+DOMAIN,jable.tv
+DOMAIN,api.amplitude.com
+DOMAIN,m.cmx.im
+DOMAIN-SUFFIX,api.themoviedb.org

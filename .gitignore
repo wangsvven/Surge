@@ -1,0 +1,5 @@
+# 私密文件永不提交
+Local.conf
+*.dconf
+*.p12
+*private*
