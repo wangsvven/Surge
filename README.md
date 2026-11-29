@@ -1,52 +1,74 @@
-# Surge
+# Surge 完美分流
 
-Surge iOS 自用配置、分流规则与模块。参考 [Rabbit-Spec/Surge](https://github.com/Rabbit-Spec/Surge)、[Repcz/Tool](https://github.com/Repcz/Tool) 的结构，基础配置源自 [ClashConnectRules/Surge](https://github.com/ClashConnectRules/Surge)，规则集主要来自 [SukkaW](https://ruleset.skk.moe) 与 [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script)。
+Surge iOS 自用配置。思路参考 [n0de-sudo/Perfect-Rules](https://github.com/n0de-sudo/Perfect-Rules)：**按服务分组，每组都能自己选地区；规则托管在本仓库，每天自动同步上游**。
 
-> 仓库是公开的：不放订阅链接、MITM 证书、远程控制密码。这些只写在手机上的 Local.conf。
+> 仓库是公开的：不放订阅链接、MITM 证书、远程控制密码，这些只在手机上填写。
 
-## 目录
+## 🚀 快速开始
 
-| 路径 | 说明 |
-|---|---|
-| `Surge/Surge.conf` | 公开主配置（托管配置，Surge 每天自动拉取） |
-| `Surge/Local.example.conf` | 手机本地配置模板，填入私密信息后使用 |
-| `Surge/Rules/*.list` | 自定义分流规则 |
-| `Surge/Modules/*.sgmodule` | 模块 |
+| 客户端 | 配置文件 | 功能 | 使用方式 |
+|---|---|---|---|
+| Surge iOS 6.2+ | [`Surge.conf`](./Surge/Surge.conf) | 完美分流 / 广告拦截 / DNS 防污染 | 从 URL 安装，按段落同步（推荐） |
+| Surge iOS 旧版本 | [`Local.example.conf`](./Surge/Local.example.conf) | 同上 | 本地配置 + `#!include` |
 
-## 安装
+**远程配置地址**
+
+```text
+https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Surge.conf
+```
 
 ### 方式一：Surge iOS 6.2.0 及以上（推荐）
 
-1. Surge → 配置 → 从 URL 下载配置，填入：
-   `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Surge.conf`
-2. Surge 会询问哪些段落保持与仓库同步：勾选 **[Rule]、[Host]、[URL Rewrite]**，**不要勾 [Proxy Group]**（订阅地址要在本地填），也不要选「完全托管」。
-3. 其余段落会复制成本地可编辑的部分：在 [Proxy Group] 里把 `policy-path=请替换为你自己的订阅地址` 换成订阅，在 [General] 填 `external-controller-access`、`http-api` 密码，在 MITM 页生成并信任证书。
+1. Surge → 配置 → 从 URL 下载配置，粘贴上面的地址。
+2. 选择保持同步的段落：勾选 **[Rule]、[Host]、[URL Rewrite]**，**不要勾 [Proxy Group]**，也不要选「完全托管」。
+3. 在本地的 [Proxy Group] 里，把 `全部节点` 的 `policy-path=请替换为你自己的订阅地址` 换成你的订阅。
+4. MITM 页生成并信任证书；需要远程控制再在 [General] 填 `external-controller-access`、`http-api` 密码。
 
-### 方式二：旧版本，用 #!include
+### 方式二：旧版本
 
-1. 同上，从 URL 安装 Surge.conf，文件名保持 **Surge.conf**。
-2. 新建配置 **Local.conf**，粘贴 `Local.example.conf`，按注释填写订阅、密码和证书。
-3. 启用 Local.conf。它的 [Rule]、[Host]、[URL Rewrite] 用 `#!include Surge.conf` 引用托管配置，跟随仓库更新，这几段在 App 里只读；策略组和 [General] 在本地改。
+1. 同上安装 Surge.conf，文件名保持 **Surge.conf**。
+2. 新建配置 **Local.conf**，粘贴 `Local.example.conf`，填好订阅后启用。规则、Host、重写会跟着仓库更新。
 
-> 托管配置只在 Surge 主程序运行时更新，默认每 86400 秒检查一次。
+## 🧩 策略组
 
-## 模块
+| 组 | 默认 | 说明 |
+|---|---|---|
+| 全部节点 | — | 订阅里的全部节点，已过滤「剩余流量 / 到期」等信息节点 |
+| 自动选择 | Smart | 全部节点里自动挑最快 |
+| 香港 / 台湾 / 日本 / 新加坡 / 韩国 / 美国节点 | Smart | 按节点名筛选地区，自动挑最快 |
+| 节点选择 | 自动选择 | 总开关，下面多数服务组默认跟随它 |
+| AI | 美国节点 | ChatGPT、Claude、Gemini 等；不含香港 |
+| YouTube、Netflix、Disney+、TikTok、Spotify、Telegram、X、Facebook、PayPal、Amazon、GitHub、谷歌服务、微软服务、游戏平台 | 节点选择 | 每组都可单独切地区 |
+| 苹果服务、哔哩哔哩、国内网站 | DIRECT | |
+| 广告拦截 | REJECT | 偶尔误杀时可临时切 DIRECT |
+| 漏网之鱼 | 节点选择 | 没匹配到任何规则的流量 |
+
+## 📜 分流顺序
+
+1. YouTube QUIC 回落 TCP
+2. 🚫 广告 / 隐私拦截（[SukkaW](https://ruleset.skk.moe) + 自定义）
+3. ✍️ 自定义规则 `Rules/Custom/`
+4. 🤖 AI → ▶️ YouTube → 🎬 流媒体 → 💬 社交 → 💳 支付购物 → 🛠 GitHub / 微软 / 谷歌 / 苹果 → 📺 哔哩哔哩 → 🎮 游戏
+5. 🇨🇳 国内网站、🏠 局域网、GEOIP CN → DIRECT
+6. 🐟 漏网之鱼
+
+## 📁 规则
+
+| 路径 | 说明 |
+|---|---|
+| `Surge/Rules/*.list` | 服务规则，GitHub Actions 每天北京时间 04:00 从上游同步并转成 Surge 格式，**不要手改** |
+| `Surge/Rules/Custom/*.list` | 自己维护的规则（Direct、Reject、AI、US、Proxy），优先级高于服务规则 |
+| `scripts/sync_rules.py` | 同步脚本，上游与对应关系写在文件开头 |
+
+上游：服务规则来自 [n0de-sudo/Perfect-Rules](https://github.com/n0de-sudo/Perfect-Rules)，国内规则来自 [SukkaW](https://ruleset.skk.moe)。同步时 IP 规则统一加 `no-resolve`，避免提前触发 DNS 解析。
+
+## 🧱 模块
 
 | 模块 | 地址 |
 |---|---|
 | WeTalk 签到 | `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Modules/WeTalk.sgmodule` |
 
-## 自定义规则
-
-| 规则 | 策略 | 地址 |
-|---|---|---|
-| Direct | DIRECT | `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Rules/Direct.list` |
-| Reject | REJECT | `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Rules/Reject.list` |
-| AI | AI | `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Rules/AI.list` |
-| Proxy | Automatic | `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Rules/Proxy.list` |
-| US | United States | `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Rules/US.list` |
-
 ## 国内拉取
 
 raw.githubusercontent.com 在 Surge 未启动时可能连不上，可换成 jsDelivr：
-`https://cdn.jsdelivr.net/gh/wangsvven/Surge@main/Surge/Surge.conf`（有约 12 小时缓存）。
+`https://cdn.jsdelivr.net/gh/wangsvven/Surge@main/Surge/Surge.conf`（约 12 小时缓存）。
