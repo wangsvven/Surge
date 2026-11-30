@@ -2,6 +2,15 @@
  * 上游：https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/WeTalk.js
  * 原作者：怎么肥事 / TG@ZenMoFiShi
  */
+// 运行模式：argument=checkin 只签到；argument=video 只领视频；不填则两者都做
+const __MODE = (typeof $argument === 'string' ? $argument : '').trim().toLowerCase();
+const __MODE_LABEL = __MODE === 'checkin' ? ' · 签到' : __MODE === 'video' ? ' · 视频' : '';
+const __skipPath = (url) => {
+  const m = /\/app\/(\w+)/.exec(url || ''); const p = m ? m[1] : '';
+  if (__MODE === 'video' && p === 'checkIn') return '本次只领视频，跳过签到';
+  if (__MODE === 'checkin' && p === 'videoBonus') return '本次只签到，跳过视频';
+  return '';
+};
 if (typeof $task === 'undefined' && typeof $httpClient !== 'undefined') {
   globalThis.$prefs = {
     valueForKey: (k) => {
@@ -23,10 +32,13 @@ if (typeof $task === 'undefined' && typeof $httpClient !== 'undefined') {
   };
   globalThis.$notify = (t, s, b, o) => {
     const url = o && (o['open-url'] || o.url);
-    $notification.post(t || '', s || '', b || '', url ? { url } : undefined);
+    const body = String(b || '').split('\n').filter(l => !/本次只(签到|领视频)，跳过/.test(l)).join('\n');
+    $notification.post((t || '') + __MODE_LABEL, s || '', body, url ? { url } : undefined);
   };
   globalThis.$task = {
     fetch: (req) => new Promise((resolve, reject) => {
+      const skip = __skipPath(req.url);
+      if (skip) return resolve({ statusCode: 200, headers: {}, body: JSON.stringify({ retcode: -9999, retmsg: skip }) });
       const method = (req.method || 'GET').toLowerCase();
       const opt = { url: req.url, headers: req.headers || {}, timeout: 30 };
       if (req.body !== undefined && method !== 'get') opt.body = req.body;

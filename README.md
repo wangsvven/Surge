@@ -67,8 +67,8 @@ https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Surge.conf
 
 | 模块 | 地址 | 说明 |
 |---|---|---|
-| WeTalk 签到 | `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Modules/WeTalk.sgmodule` | 每 3 小时签到（00:20 起） + 看视频奖励 |
-| PingMe 签到 | `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Modules/PingMe.sgmodule` | 每 3 小时签到（00:30 起） + 看视频奖励 |
+| WeTalk 签到 | `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Modules/WeTalk.sgmodule` | 签到每天 08:20、20:20；视频每 3 小时（:40） |
+| PingMe 签到 | `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Modules/PingMe.sgmodule` | 签到每天 08:30、20:30；视频每 3 小时（:50） |
 
 首次使用：开启 MITM 并信任证书 → 打开 App 刷新一次余额 → 收到「新账号已入库」通知即完成，多账号依次登录抓取即可。
 
