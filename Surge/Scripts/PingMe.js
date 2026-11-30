@@ -37,8 +37,10 @@ if (typeof $task === 'undefined' && typeof $httpClient !== 'undefined') {
     }),
   };
 }
-/* ===== 兼容层结束，以下为上游原脚本 ===== */
-
+/* ===== 兼容层结束，以下为上游原脚本 =====
+ * 手动「运行」时 Surge 会给一个假的 $request（www.apple.com），
+ * 这里只把真正的 API 请求当作抓取，其余情况直接执行签到。 */
+;(function ($request) {
 //2026/06/29
 /*
 @Name：PingMe 自动化签到+视频奖励
@@ -460,3 +462,5 @@ if (typeof $request !== 'undefined' && $request) {
   }
 }
 
+
+})(typeof $request !== 'undefined' && $request && /^https:\/\/api\.(wetalkapp\.com|pingmeapp\.net)\//.test($request.url) ? $request : undefined);

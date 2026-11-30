@@ -48,8 +48,14 @@ if (typeof $task === 'undefined' && typeof $httpClient !== 'undefined') {
     }),
   };
 }
-/* ===== 兼容层结束，以下为上游原脚本 ===== */
+/* ===== 兼容层结束，以下为上游原脚本 =====
+ * 手动「运行」时 Surge 会给一个假的 $request（www.apple.com），
+ * 这里只把真正的 API 请求当作抓取，其余情况直接执行签到。 */
+;(function ($request) {
+"""
 
+TAIL = r"""
+})(typeof $request !== 'undefined' && $request && /^https:\/\/api\.(wetalkapp\.com|pingmeapp\.net)\//.test($request.url) ? $request : undefined);
 """
 
 def main():
@@ -65,7 +71,7 @@ def main():
         if "$task.fetch" not in body or "$request" not in body:
             print(f"! {name}: 上游结构变了，保留旧文件", file=sys.stderr); bad += 1; continue
         with open(os.path.join(out, f"{name}.js"), "w", encoding="utf-8") as f:
-            f.write(SHIM % {"src": url} + body)
+            f.write(SHIM % {"src": url} + body + TAIL)
         print(f"{name}: {len(body)} bytes")
     if bad == len(SOURCES):
         sys.exit(1)
