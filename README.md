@@ -65,9 +65,14 @@ https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Surge.conf
 
 ## 🧱 模块
 
-| 模块 | 地址 |
-|---|---|
-| WeTalk 签到 | `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Modules/WeTalk.sgmodule` |
+| 模块 | 地址 | 说明 |
+|---|---|---|
+| WeTalk 签到 | `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Modules/WeTalk.sgmodule` | 每天 08:20、20:20 签到 + 看视频奖励 |
+| PingMe 签到 | `https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Modules/PingMe.sgmodule` | 每天 08:30、20:30 签到 + 看视频奖励 |
+
+首次使用：开启 MITM 并信任证书 → 打开 App 刷新一次余额 → 收到「新账号已入库」通知即完成，多账号依次登录抓取即可。
+
+脚本来自 [ZenmoFeiShi/Qx](https://github.com/ZenmoFeiShi/Qx)（怎么肥事），原版只支持 Quantumult X。`scripts/build_scripts.py` 在原脚本前加 Surge 兼容层生成 `Surge/Scripts/*.js`，随规则每天自动同步上游。
 
 ## 国内拉取
 

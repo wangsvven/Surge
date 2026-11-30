@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""把 ZenmoFeiShi（怎么肥事）的 Quantumult X 签到脚本转成 Surge 可用版本。
+做法：在原脚本前加一段兼容层，把 $prefs / $task.fetch / $notify 映射到 Surge 的
+$persistentStore / $httpClient / $notification。原脚本逻辑不改，上游更新后每天自动重建。"""
+import os, sys, urllib.request
+
+SOURCES = {
+    "WeTalk": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/WeTalk.js",
+    "PingMe": "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/PingMe.js",
+}
+
+SHIM = r"""/* ===== Surge 兼容层（wangsvven/Surge 自动生成，勿手改）=====
+ * 上游：%(src)s
+ * 原作者：怎么肥事 / TG@ZenMoFiShi
+ */
+if (typeof $task === 'undefined' && typeof $httpClient !== 'undefined') {
+  globalThis.$prefs = {
+    valueForKey: (k) => $persistentStore.read(k),
+    setValueForKey: (v, k) => $persistentStore.write(v, k),
+    removeValueForKey: (k) => $persistentStore.write(null, k),
+  };
+  globalThis.$notify = (t, s, b, o) => {
+    const url = o && (o['open-url'] || o.url);
+    $notification.post(t || '', s || '', b || '', url ? { url } : undefined);
+  };
+  globalThis.$task = {
+    fetch: (req) => new Promise((resolve, reject) => {
+      const method = (req.method || 'GET').toLowerCase();
+      const opt = { url: req.url, headers: req.headers || {}, timeout: 30 };
+      if (req.body !== undefined && method !== 'get') opt.body = req.body;
+      $httpClient[method](opt, (err, resp, body) => {
+        if (err) return reject({ error: String(err) });
+        resolve({ statusCode: resp.status || resp.statusCode, headers: resp.headers, body });
+      });
+    }),
+  };
+}
+/* ===== 兼容层结束，以下为上游原脚本 ===== */
+
+"""
+
+def main():
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Surge", "Scripts")
+    os.makedirs(out, exist_ok=True)
+    bad = 0
+    for name, url in SOURCES.items():
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Surge-script-sync"})
+            body = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
+        except Exception as e:
+            print(f"! {name}: {e}", file=sys.stderr); bad += 1; continue
+        if "$task.fetch" not in body or "$request" not in body:
+            print(f"! {name}: 上游结构变了，保留旧文件", file=sys.stderr); bad += 1; continue
+        with open(os.path.join(out, f"{name}.js"), "w", encoding="utf-8") as f:
+            f.write(SHIM % {"src": url} + body)
+        print(f"{name}: {len(body)} bytes")
+    if bad == len(SOURCES):
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()
