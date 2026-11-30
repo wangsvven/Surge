@@ -15,7 +15,20 @@ SHIM = r"""/* ===== Surge 兼容层（wangsvven/Surge 自动生成，勿手改�
  */
 if (typeof $task === 'undefined' && typeof $httpClient !== 'undefined') {
   globalThis.$prefs = {
-    valueForKey: (k) => $persistentStore.read(k),
+    valueForKey: (k) => {
+      const v = $persistentStore.read(k);
+      if (k !== 'pingme_accounts_v1' || !v) return v;
+      // 清掉没带参数的空账号（id 为空串的 MD5 d41d8cd98f00）
+      try {
+        const s = JSON.parse(v); let changed = false;
+        Object.keys(s.accounts || {}).forEach(id => {
+          const c = s.accounts[id].capture || {};
+          if (!Object.keys(c.paramsRaw || {}).length) { delete s.accounts[id]; changed = true; }
+        });
+        if (changed) { s.order = (s.order || []).filter(id => s.accounts[id]); const o = JSON.stringify(s); $persistentStore.write(o, k); return o; }
+      } catch (e) {}
+      return v;
+    },
     setValueForKey: (v, k) => $persistentStore.write(v, k),
     removeValueForKey: (k) => $persistentStore.write(null, k),
   };
