@@ -1,11 +1,11 @@
 #!name=WeTalk 签到
-#!desc=每天 08:20、20:20 自动签到并领取视频奖励，支持多账号。首次使用：开启 MITM，打开 WeTalk 进入「我的」页面刷新余额，收到「新账号已入库」通知即可。
+#!desc=每 3 小时（00:20 起） 自动签到并领取视频奖励，支持多账号。首次使用：开启 MITM，打开 WeTalk 进入「我的」页面刷新余额，收到「新账号已入库」通知即可。
 #!category=wangsvven
 #!author=怎么肥事（脚本） / wangsvven（Surge 适配）
 
 [Script]
 WeTalk 抓取 = type=http-request,pattern=^https:\/\/api\.wetalkapp\.com\/app\/queryBalanceAndBonus\?.*email=,script-path=https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Scripts/WeTalk.js,timeout=30
-WeTalk 签到 = type=cron,cronexp="20 8,20 * * *",script-path=https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Scripts/WeTalk.js,timeout=300,wake-system=1
+WeTalk 签到 = type=cron,cronexp="20 */3 * * *",script-path=https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Scripts/WeTalk.js,timeout=300,wake-system=1
 
 [MITM]
 hostname = %APPEND% api.wetalkapp.com
