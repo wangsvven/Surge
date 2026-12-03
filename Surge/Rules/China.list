@@ -3,7 +3,7 @@
 # SOURCE: https://ruleset.skk.moe/List/non_ip/domestic.conf
 # SOURCE: https://ruleset.skk.moe/List/non_ip/direct.conf
 # SOURCE: https://ruleset.skk.moe/List/ip/domestic.conf
-# TOTAL: 1060
+# TOTAL: 1063
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN-SUFFIX,3.cn
 DOMAIN-SUFFIX,6.cn
@@ -371,6 +371,7 @@ DOMAIN-SUFFIX,feizhu.com
 DOMAIN-SUFFIX,fliggy.com
 DOMAIN-SUFFIX,futunn.com
 DOMAIN-SUFFIX,gdtimg.com
+DOMAIN-SUFFIX,goproxy.cn
 DOMAIN-SUFFIX,guancha.cn
 DOMAIN-SUFFIX,hao123.com
 DOMAIN-SUFFIX,haosou.com
@@ -782,6 +783,7 @@ DOMAIN-SUFFIX,oppomobile.com
 DOMAIN-SUFFIX,qyerstatic.com
 DOMAIN-SUFFIX,rednotecdn.com
 DOMAIN,res.viayoo.com
+DOMAIN-SUFFIX,shangri-la.com
 DOMAIN-SUFFIX,steamchina.com
 DOMAIN-SUFFIX,tianyancha.com
 DOMAIN-SUFFIX,toutiaoimg.com
@@ -875,6 +877,7 @@ DOMAIN,gstore.val.manlaxy.com
 DOMAIN,media.cdn.queniuqe.com
 DOMAIN,cdnstatic.tencentcs.com
 DOMAIN-SUFFIX,kingsoft-office-service.com
+DOMAIN,challenges.cloudflare-cn.com
 DOMAIN-SUFFIX,dl.delivery.mp.microsoft.com
 DOMAIN-WILDCARD,qhimgs?.com
 USER-AGENT,%E4%BC%98%E9%85%B7*
