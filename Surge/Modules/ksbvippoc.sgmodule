@@ -1,0 +1,21 @@
+#!name=考试宝 客户端授权安全验证（Surge 远程版）
+#!desc=仅限公司测试账号；用于验证客户端显示层与服务端鉴权层；测完即停。
+#!author=internal-security-test
+
+[General]
+loglevel = notify
+
+[MITM]
+hostname = ksbapi.jxedt.com, ge-api.jxedt.com, userapi.ksedt.com
+
+[Script]
+ksb_userinfo = type=http-response,pattern=^https?://(?:ksbapi\.jxedt\.com|ge-api\.jxedt\.com|userapi\.ksedt\.com)/user/userInfo/.*,script-path=https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Scripts/ksbvippoc.js,requires-body=true,max-size=1048576,timeout=10,engine=jsc,script-update-interval=60
+ksb_config = type=http-response,pattern=^https?://(?:ksbapi\.jxedt\.com|ge-api\.jxedt\.com|userapi\.ksedt\.com)/help/(?:common/getConfig|commonSwitch/getConfig).*,script-path=https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Scripts/ksbvippoc.js,requires-body=true,max-size=1048576,timeout=10,engine=jsc,script-update-interval=60
+ksb_free_analysis = type=http-response,pattern=^https?://(?:ksbapi\.jxedt\.com|ge-api\.jxedt\.com|userapi\.ksedt\.com)/user/userSetting/getFreeAnalysisNumber.*,script-path=https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Scripts/ksbvippoc.js,requires-body=true,max-size=1048576,timeout=10,engine=jsc,script-update-interval=60
+ksb_search = type=http-response,pattern=^https?://(?:ksbapi\.jxedt\.com|ge-api\.jxedt\.com|userapi\.ksedt\.com)/search/(?:getOcrStatus|ocr2|mixPaper).*,script-path=https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Scripts/ksbvippoc.js,requires-body=true,max-size=1048576,timeout=10,engine=jsc,script-update-interval=60
+ksb_paper = type=http-response,pattern=^https?://(?:ksbapi\.jxedt\.com|ge-api\.jxedt\.com|userapi\.ksedt\.com)/(?:paper/(?:home|topErrors|list)|user/paper/list|kaoShi/.*|mockExam/config).*,script-path=https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Scripts/ksbvippoc.js,requires-body=true,max-size=1048576,timeout=10,engine=jsc,script-update-interval=60
+ksb_coupon = type=http-response,pattern=^https?://(?:ksbapi\.jxedt\.com|ge-api\.jxedt\.com|userapi\.ksedt\.com)/(?:coupon|user/coupon)/(?:getExpireInfo|receiveTips).*,script-path=https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Scripts/ksbvippoc.js,requires-body=true,max-size=1048576,timeout=10,engine=jsc,script-update-interval=60
+ksb_document = type=http-response,pattern=^https?://(?:ksbapi\.jxedt\.com|ge-api\.jxedt\.com|userapi\.ksedt\.com)/document/file.*,script-path=https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Scripts/ksbvippoc.js,requires-body=true,max-size=1048576,timeout=10,engine=jsc,script-update-interval=60
+ksb_questions = type=http-response,pattern=^https?://(?:ksbapi\.jxedt\.com|ge-api\.jxedt\.com|userapi\.ksedt\.com)/questions/fetch.*,script-path=https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Scripts/ksbvippoc.js,requires-body=true,max-size=1048576,timeout=10,engine=jsc,script-update-interval=60
+ksb_passphrase = type=http-response,pattern=^https?://(?:ksbapi\.jxedt\.com|ge-api\.jxedt\.com|userapi\.ksedt\.com)/system/setPassphrase.*,script-path=https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Scripts/ksbvippoc.js,requires-body=true,max-size=1048576,timeout=10,engine=jsc,script-update-interval=60
+ksb_ads = type=http-response,pattern=^https?://(?:ksbapi\.jxedt\.com|ge-api\.jxedt\.com|userapi\.ksedt\.com)/(?:banner/get|popupAd/get|popup/get).*,script-path=https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Scripts/ksbvippoc.js,requires-body=true,max-size=1048576,timeout=10,engine=jsc,script-update-interval=60
