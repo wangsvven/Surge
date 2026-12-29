@@ -6,7 +6,7 @@
 loglevel = notify
 
 [MITM]
-hostname = ksbapi.jxedt.com, ge-api.jxedt.com, userapi.ksedt.com
+hostname = %APPEND% ksbapi.jxedt.com, ge-api.jxedt.com, userapi.ksedt.com
 
 [Script]
 ksb_userinfo = type=http-response,pattern=^https?://(?:ksbapi\.jxedt\.com|ge-api\.jxedt\.com|userapi\.ksedt\.com)/user/userInfo/.*,script-path=https://raw.githubusercontent.com/wangsvven/Surge/main/Surge/Scripts/ksbvippoc.js,requires-body=true,max-size=1048576,timeout=10,engine=jsc,script-update-interval=60
